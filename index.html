@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1420">
+<title>ToxiNK</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1420;color:#eef2f6;font:16px/1.45 system-ui,sans-serif;min-height:100vh}
+main{max-width:480px;margin:0 auto;padding:12px 14px 90px}
+header{display:flex;justify-content:space-between;align-items:center;color:#9fb0c2;font-size:13px}
+#luz{display:none;color:#fff}
+#luz::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff5a5f;margin-right:6px}
+.nota #luz{display:inline}
+#cara{display:block;width:100%;max-width:340px;margin:0 auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#cara svg{width:100%;height:auto;display:block}
+.compacta #cara{max-width:150px}
+.espera .s-nota,.espera .s-pensar,.nota .s-espera,.nota .s-pensar,.pensar .s-espera,.pensar .s-nota{display:none}
+.pensar .pupilas{transform:translateY(-10px)}
+#estado{text-align:center;min-height:24px;margin:6px 0 10px;color:#cfe8ff}
+#estado.error{color:#ff9a9d}
+table{width:100%;border-collapse:collapse;margin-bottom:10px}
+th,td{border-bottom:1px solid #26384d;padding:7px 6px;text-align:left;vertical-align:top}
+th{color:#f2c14e;font-weight:500;width:34%}
+h2{font-size:14px;font-weight:500;color:#9fb0c2;margin:14px 0 4px}
+.texto{white-space:pre-wrap;background:#121f30;border-radius:10px;padding:10px;margin:0}
+.parcial{color:#8fa3b8}
+button.b{background:#1b2c42;color:#eef2f6;border:1px solid #34506f;border-radius:10px;padding:10px 14px;font:inherit}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:12px;background:#0b1420;border-top:1px solid #26384d}
+.panel{position:fixed;inset:0;background:#0b1420;overflow:auto;padding:14px 14px 40px;z-index:2}
+.panel>div{max-width:480px;margin:0 auto}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #34506f;background:#121f30;color:#eef2f6;font:inherit;margin:4px 0 12px}
+article{border:1px solid #26384d;border-radius:12px;padding:10px;margin-top:12px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="espera">
+<main>
+<header><span>ToxiNK v1</span><span id="luz">Tomando nota</span></header>
+<button id="cara" aria-label="Tocar para tomar nota o parar">
+<svg viewBox="70 30 240 270" xmlns="http://www.w3.org/2000/svg">
+<path d="M95 300 L130 258 L190 290 L250 258 L285 300Z" fill="#eef2f6"/>
+<path d="M98 150 Q92 262 190 284 Q288 262 282 150 Q272 190 240 182 Q215 172 190 186 Q165 172 140 182 Q108 190 98 150Z" fill="#dfe6ee"/>
+<path d="M145 230 Q150 255 165 265 M190 238 L190 270 M235 230 Q230 255 215 265" fill="none" stroke="#b7c3d0" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="145" cy="110" rx="24" ry="29" fill="#35e0ff"/><ellipse cx="235" cy="110" rx="24" ry="29" fill="#35e0ff"/>
+<g class="pupilas">
+<circle cx="145" cy="113" r="11" fill="#06222b"/><circle cx="235" cy="113" r="11" fill="#06222b"/>
+<circle cx="150" cy="107" r="4" fill="#fff"/><circle cx="240" cy="107" r="4" fill="#fff"/>
+</g>
+<g fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round">
+<circle cx="145" cy="110" r="39"/><circle cx="235" cy="110" r="39"/>
+<path d="M184 106 Q190 96 196 106"/><path d="M106 106 L86 96"/><path d="M274 106 L294 96"/>
+</g>
+<path d="M190 188 Q162 172 132 196 Q160 214 190 198 Q220 214 248 196 Q218 172 190 188Z" fill="#fff"/>
+<g fill="none" stroke="#dfe6ee" stroke-width="7" stroke-linecap="round">
+<path class="s-espera" d="M118 62 Q145 52 170 64 M210 64 Q235 52 262 62"/>
+<path class="s-nota" d="M118 56 Q145 42 170 62 M210 66 Q235 64 262 70"/>
+<path class="s-pensar" d="M118 56 Q145 44 170 56 M210 56 Q235 44 262 56"/>
+</g>
+<g fill="none" stroke="#0b1420" stroke-width="6" stroke-linecap="round">
+<path class="s-espera" d="M168 212 Q190 228 212 212"/>
+<path class="s-nota" d="M174 216 L206 216"/>
+<path class="s-pensar" d="M178 218 Q190 210 202 218"/>
+</g>
+</svg>
+</button>
+<div id="estado" role="status"></div>
+<section id="resumen"></section>
+<button class="b" id="reintentar" hidden>Reintentar resumen</button>
+<section id="bloqueDictado" hidden><h2>Lo que has dictado</h2><p class="texto"><span id="dictado"></span> <span id="parcial" class="parcial"></span></p></section>
+</main>
+<nav>
+<button class="b" id="bNuevo">Nuevo caso</button>
+<button class="b" id="bGuardados">Guardados</button>
+<button class="b" id="bAjustes">Ajustes</button>
+</nav>
+<div class="panel" id="pGuardados" hidden><div><button class="b cerrar">Volver</button><div id="lista"></div></div></div>
+<div class="panel" id="pAjustes" hidden><div>
+<label for="clave">Clave de Gemini</label><input id="clave" type="password" autocomplete="off">
+<label for="modelo">Modelo</label><input id="modelo" autocomplete="off">
+<p>La clave se guarda solo en este móvil.</p>
+<p>No dictes nombres, teléfonos ni número de historia. El dictado sale del móvil hacia Google.</p>
+<div class="acciones"><button class="b" id="bGrabar">Guardar</button><button class="b cerrar">Volver</button></div>
+</div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const MODELO='gemini-3.5-flash-lite';
+const CAMPOS=[['solicitante','Solicitante'],['provincia','Provincia'],['edad','Edad'],['sexo','Sexo'],['especie','Especie'],['tiempo','Tiempo'],['producto','Producto'],['observacion','Observación']];
+const leer=(k,d)=>{try{const v=localStorage.getItem('toxink_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const guardar=(k,v)=>{try{localStorage.setItem('toxink_'+k,JSON.stringify(v));return true}catch(e){estado('No se ha podido guardar en el móvil.',true);return false}};
+const casoVacio=()=>({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),fecha:new Date().toISOString(),texto:'',resumen:null});
+let caso=leer('caso',null)||casoVacio();
+let anotando=false,pensando=false,rec=null,bloqueo=null;
+
+function estado(t,error){$('estado').textContent=t;$('estado').className=error?'error':''}
+function cara(){document.body.classList.remove('espera','nota','pensar');document.body.classList.add(pensando?'pensar':anotando?'nota':'espera')}
+function tabla(r){
+  const t=document.createElement('table');
+  const vet=/veterin/i.test(r.solicitante||'');
+  for(const [k,n] of CAMPOS){
+    if(k==='especie'&&!vet&&(!r[k]||r[k]==='no consta'))continue;
+    const f=t.insertRow(),a=document.createElement('th');a.textContent=n;f.appendChild(a);
+    f.insertCell().textContent=r[k]||'no consta';
+  }
+  return t;
+}
+function pintar(parcial){
+  $('dictado').textContent=caso.texto;$('parcial').textContent=parcial||'';
+  $('bloqueDictado').hidden=!(caso.texto||parcial);
+  $('resumen').textContent='';
+  if(caso.resumen)$('resumen').appendChild(tabla(caso.resumen));
+  document.body.classList.toggle('compacta',!!caso.resumen);
+  cara();
+}
+
+const Voz=window.SpeechRecognition||window.webkitSpeechRecognition;
+const PIDE=/(^|[\s,.;])((haz|hazme|dame|hacer)\s+)?((el|un)\s+)?resumen[\s.!]*$/i;
+
+function escuchar(){
+  if(rec||!anotando)return;
+  const r=new Voz();let fin='',medio='';
+  r.lang='es-ES';r.continuous=false;r.interimResults=true;r.caso=caso.id;
+  r.onresult=e=>{
+    fin='';medio='';
+    for(const x of e.results){if(x.isFinal)fin+=x[0].transcript;else medio+=x[0].transcript}
+    if(r.caso===caso.id)pintar((fin+' '+medio).trim());
+  };
+  r.onerror=e=>{
+    if(e.error==='no-speech'||e.error==='aborted')return;
+    anotando=false;
+    const m={'not-allowed':'Permite el micrófono para ToxiNK.','service-not-allowed':'El móvil no permite el dictado.','network':'El dictado necesita internet.','audio-capture':'No encuentro el micrófono.'};
+    estado(m[e.error]||('Error del dictado: '+e.error),true);
+  };
+  r.onend=()=>{
+    if(rec===r)rec=null;
+    if(r.caso!==caso.id){if(anotando)setTimeout(escuchar,250);return}
+    let t=(fin||medio).trim(),pide=false;
+    if(PIDE.test(t)){pide=true;t=t.replace(PIDE,'').trim()}
+    if(t){caso.texto+=(caso.texto?' ':'')+t;caso.resumen=null;guardar('caso',caso)}
+    if(pide){parar();pintar();resumir();return}
+    pintar();
+    if(anotando)setTimeout(escuchar,250);
+    else soltar();
+  };
+  rec=r;
+  try{r.start()}catch(e){rec=null;anotando=false;cara();estado('No se ha podido abrir el micrófono. Toca otra vez.',true)}
+}
+async function despierto(){try{if(navigator.wakeLock&&!bloqueo){bloqueo=await navigator.wakeLock.request('screen');bloqueo.onrelease=()=>bloqueo=null}}catch(e){}}
+function soltar(){if(bloqueo){bloqueo.release().catch(()=>{});bloqueo=null}}
+function parar(){anotando=false;if(rec)rec.stop();cara()}
+function tocar(){
+  if(pensando)return;
+  if(!Voz){estado('Este navegador no tiene dictado. Usa Chrome.',true);return}
+  if(anotando){parar();estado('En pausa. Lo dictado se conserva.');return}
+  anotando=true;$('reintentar').hidden=true;estado('Te escucho.');cara();despierto();escuchar();
+}
+
+const INSTRUCCION='Ordenas el dictado de un facultativo de un servicio de información toxicológica sobre UNA consulta. Usa solo lo dictado. No inventes, no deduzcas, no aconsejes, no calcules dosis y no valores la gravedad. Lo que no se haya dicho se escribe exactamente "no consta". La provincia solo si la nombra como provincia o nombra una capital de provincia; no la deduzcas de otra cosa. Si más tarde corrige un dato, vale el último. No escribas nombres de personas, teléfonos ni números de historia. solicitante: particular, hospital, veterinario u otro, tal como lo diga. especie: solo en consultas veterinarias. tiempo: el transcurrido desde la exposición. observacion: descripción breve y fiel del suceso, conservando cantidades, vía y síntomas dictados.';
+
+async function resumir(){
+  if(pensando)return;
+  if(!caso.texto){estado('Todavía no hay nada dictado.',true);return}
+  const clave=leer('clave','');
+  $('reintentar').hidden=true;
+  if(!clave){estado('Falta la clave de Gemini. Ponla en Ajustes.',true);$('reintentar').hidden=false;return}
+  const id=caso.id,texto=caso.texto;
+  pensando=true;cara();estado('Ordenando las notas…');
+  const corte=new AbortController(),reloj=setTimeout(()=>corte.abort(),30000);
+  try{
+    const props={};for(const [k] of CAMPOS)props[k]={type:'STRING'};
+    const resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(leer('modelo',MODELO))+':generateContent',{
+      method:'POST',signal:corte.signal,headers:{'Content-Type':'application/json','x-goog-api-key':clave},
+      body:JSON.stringify({systemInstruction:{parts:[{text:INSTRUCCION}]},contents:[{role:'user',parts:[{text:texto}]}],
+        generationConfig:{temperature:0,responseMimeType:'application/json',responseSchema:{type:'OBJECT',properties:props,required:Object.keys(props)}}})
+    });
+    const d=await resp.json().catch(()=>({}));
+    if(!resp.ok)throw new Error('Gemini ('+resp.status+'): '+((d.error&&d.error.message)||'sin detalle'));
+    const partes=d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts;
+    if(!partes)throw new Error('Gemini no ha devuelto resumen.');
+    const j=JSON.parse(partes.map(p=>p.text||'').join(''));
+    if(id!==caso.id)return;
+    const r={};for(const [k] of CAMPOS)r[k]=String(j[k]||'').trim()||'no consta';
+    caso.resumen=r;guardar('caso',caso);
+    const lista=leer('lista',[]).filter(x=>x.id!==id);
+    lista.unshift({id,fecha:caso.fecha,texto,resumen:r});
+    if(guardar('lista',lista))estado('Resumen guardado.');
+  }catch(e){
+    if(id!==caso.id)return;
+    estado(e.name==='AbortError'?'Gemini tarda demasiado.':e.message,true);$('reintentar').hidden=false;
+  }finally{
+    clearTimeout(reloj);
+    if(id===caso.id){pensando=false;pintar();soltar()}
+  }
+}
+
+function nuevo(){
+  anotando=false;pensando=false;if(rec){rec.abort()}
+  caso=casoVacio();guardar('caso',caso);$('reintentar').hidden=true;pintar();soltar();estado('Caso nuevo. Toca la cara.');
+}
+function seguro(boton,texto,accion){
+  if(boton.dataset.seguro){delete boton.dataset.seguro;boton.textContent=texto;accion();return}
+  boton.dataset.seguro='1';boton.textContent='¿Seguro?';
+  setTimeout(()=>{delete boton.dataset.seguro;boton.textContent=texto},3000);
+}
+function comoTexto(x){
+  return new Date(x.fecha).toLocaleString('es-ES')+'\n'+CAMPOS.filter(([k])=>!(k==='especie'&&x.resumen[k]==='no consta')).map(([k,n])=>n+': '+x.resumen[k]).join('\n')+'\nDictado: '+x.texto;
+}
+function verGuardados(){
+  const l=$('lista');l.textContent='';
+  const lista=leer('lista',[]);
+  if(!lista.length)l.textContent='Todavía no hay resúmenes guardados.';
+  for(const x of lista){
+    const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p'),ac=document.createElement('div');
+    h.textContent=new Date(x.fecha).toLocaleString('es-ES');p.className='texto';p.textContent=x.texto;ac.className='acciones';
+    const c=document.createElement('button'),b=document.createElement('button');c.className=b.className='b';c.textContent='Copiar';b.textContent='Borrar';
+    c.onclick=()=>navigator.clipboard.writeText(comoTexto(x)).then(()=>c.textContent='Copiado').catch(()=>c.textContent='No se pudo');
+    b.onclick=()=>seguro(b,'Borrar',()=>{
+      guardar('lista',leer('lista',[]).filter(y=>y.id!==x.id));
+      if(x.id===caso.id)nuevo();
+      verGuardados();
+    });
+    ac.append(c,b);a.append(h,tabla(x.resumen),p,ac);l.appendChild(a);
+  }
+  $('pGuardados').hidden=false;
+}
+
+$('cara').onclick=tocar;
+$('reintentar').onclick=resumir;
+$('bNuevo').onclick=()=>seguro($('bNuevo'),'Nuevo caso',nuevo);
+$('bGuardados').onclick=()=>{if(anotando)parar();verGuardados()};
+$('bAjustes').onclick=()=>{if(anotando)parar();$('clave').value=leer('clave','');$('modelo').value=leer('modelo',MODELO);$('pAjustes').hidden=false};
+$('bGrabar').onclick=()=>{guardar('clave',$('clave').value.trim());guardar('modelo',$('modelo').value.trim()||MODELO);$('pAjustes').hidden=true;estado('Ajustes guardados.')};
+document.querySelectorAll('.cerrar').forEach(b=>b.onclick=()=>b.closest('.panel').hidden=true);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(anotando){parar();estado('En pausa. Toca la cara para seguir.')}}
+});
+
+pintar();
+estado(caso.texto?'Tienes un caso a medias. Toca para seguir.':'Toca la cara y dicta. Di «resumen» al terminar.');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
