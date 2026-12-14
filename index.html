@@ -15,11 +15,16 @@ header{display:flex;justify-content:space-between;align-items:center;color:#9fb0
 #luz{display:none;color:#fff}
 #luz::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff5a5f;margin-right:6px}
 .nota #luz{display:inline}
+.marca{display:flex;align-items:center;gap:8px;color:#eef2f6;font-size:17px}.marca svg{width:30px;height:30px}.marca small{color:#9fb0c2;font-size:12px}
+header{margin-bottom:10px}
+#bInstalar{display:block;margin:0 auto 10px;background:#146c68}
+details{border:1px solid #26384d;border-radius:12px;padding:8px 10px;margin-top:12px}
+summary{cursor:pointer;padding:6px 0;color:#f2c14e}
 #cara{display:block;width:100%;max-width:340px;margin:0 auto;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #cara svg{width:100%;height:auto;display:block}
 .compacta #cara{max-width:150px}
 .espera .s-nota,.espera .s-pensar,.nota .s-espera,.nota .s-pensar,.pensar .s-espera,.pensar .s-nota{display:none}
-.pensar .pupilas{transform:translateY(-10px)}
+.pensar .pupilas{transform:translateY(-4px)}
 #estado{text-align:center;min-height:24px;margin:6px 0 10px;color:#cfe8ff}
 #estado.error{color:#ff9a9d}
 table{width:100%;border-collapse:collapse;margin-bottom:10px}
@@ -40,35 +45,35 @@ article{border:1px solid #26384d;border-radius:12px;padding:10px;margin-top:12px
 </head>
 <body class="espera">
 <main>
-<header><span>ToxiNK v1</span><span id="luz">Tomando nota</span></header>
+<header><span class="marca"><svg viewBox="115 0 150 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="115" y="0" width="150" height="150" rx="34" fill="#12243a"/><path d="M190 16 L242 46 L242 106 L190 136 L138 106 L138 46Z" fill="none" stroke="#35c7c0" stroke-width="5" stroke-linejoin="round"/><g fill="#35c7c0"><circle cx="190" cy="16" r="6"/><circle cx="242" cy="106" r="6"/><circle cx="138" cy="106" r="6"/></g><g fill="none" stroke="#c9a34a" stroke-width="4"><rect x="155" y="50" width="30" height="24" rx="10"/><rect x="195" y="50" width="30" height="24" rx="10"/><path d="M185 60 Q190 55 195 60"/></g><path d="M156 84 Q158 116 190 118 Q222 116 224 84 Q210 96 190 90 Q170 96 156 84Z" fill="#e6eaee"/></svg>ToxiNK <small>v2</small></span><span id="luz">Tomando nota</span></header>
 <button id="cara" aria-label="Tocar para tomar nota o parar">
-<svg viewBox="70 30 240 270" xmlns="http://www.w3.org/2000/svg">
-<path d="M95 300 L130 258 L190 290 L250 258 L285 300Z" fill="#eef2f6"/>
-<path d="M98 150 Q92 262 190 284 Q288 262 282 150 Q272 190 240 182 Q215 172 190 186 Q165 172 140 182 Q108 190 98 150Z" fill="#dfe6ee"/>
-<path d="M145 230 Q150 255 165 265 M190 238 L190 270 M235 230 Q230 255 215 265" fill="none" stroke="#b7c3d0" stroke-width="3" stroke-linecap="round"/>
-<ellipse cx="145" cy="110" rx="24" ry="29" fill="#35e0ff"/><ellipse cx="235" cy="110" rx="24" ry="29" fill="#35e0ff"/>
-<g class="pupilas">
-<circle cx="145" cy="113" r="11" fill="#06222b"/><circle cx="235" cy="113" r="11" fill="#06222b"/>
-<circle cx="150" cy="107" r="4" fill="#fff"/><circle cx="240" cy="107" r="4" fill="#fff"/>
+<svg viewBox="70 0 240 290" xmlns="http://www.w3.org/2000/svg">
+<rect x="70" y="0" width="240" height="290" rx="16" fill="#12243a"/>
+<path d="M90 290 Q95 238 150 224 L190 250 L230 224 Q285 238 290 290Z" fill="#f4f6f8"/>
+<path d="M158 222 L190 290 L222 222 L190 240Z" fill="#cfe0ee"/>
+<path d="M184 242 L196 242 L201 280 L190 290 L179 280Z" fill="#1f4e79"/>
+<path d="M150 224 L170 290 L190 290 L158 222Z M230 224 L210 290 L190 290 L222 222Z" fill="#dde3ea"/>
+<rect x="168" y="190" width="44" height="42" fill="#d9a783"/>
+<ellipse cx="124" cy="125" rx="10" ry="18" fill="#d9a783"/><ellipse cx="256" cy="125" rx="10" ry="18" fill="#d9a783"/>
+<path d="M126 112 Q126 40 190 40 Q254 40 254 112 L254 145 Q250 215 190 222 Q130 215 126 145Z" fill="#e8b996"/>
+<path d="M126 138 Q132 160 148 168 Q165 158 190 164 Q215 158 232 168 Q248 160 254 138 L254 148 Q250 218 190 226 Q130 218 126 148Z" fill="#b9c0c9"/>
+<path d="M164 180 Q178 168 190 174 Q202 168 216 180 Q202 184 190 181 Q178 184 164 180Z" fill="#dfe3e8"/>
+<path d="M190 126 L184 154 Q190 159 196 154" fill="none" stroke="#b9845f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="pupilas" fill="#1d2b38"><ellipse cx="160" cy="120" rx="6" ry="5"/><ellipse cx="220" cy="120" rx="6" ry="5"/></g>
+<g fill="none" stroke="#c9a34a" stroke-width="2.5"><rect x="139" y="105" width="42" height="32" rx="13"/><rect x="199" y="105" width="42" height="32" rx="13"/><path d="M181 117 Q190 111 199 117 M139 115 L126 112 M241 115 L254 112"/></g>
+<g fill="none" stroke="#8f969f" stroke-width="4" stroke-linecap="round">
+<path class="s-espera" d="M146 98 Q160 92 175 98 M205 98 Q220 92 234 98"/>
+<path class="s-nota" d="M146 94 Q160 87 175 97 M205 99 Q220 96 234 99"/>
+<path class="s-pensar" d="M146 93 Q160 86 175 93 M205 93 Q220 86 234 93"/>
 </g>
-<g fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round">
-<circle cx="145" cy="110" r="39"/><circle cx="235" cy="110" r="39"/>
-<path d="M184 106 Q190 96 196 106"/><path d="M106 106 L86 96"/><path d="M274 106 L294 96"/>
-</g>
-<path d="M190 188 Q162 172 132 196 Q160 214 190 198 Q220 214 248 196 Q218 172 190 188Z" fill="#fff"/>
-<g fill="none" stroke="#dfe6ee" stroke-width="7" stroke-linecap="round">
-<path class="s-espera" d="M118 62 Q145 52 170 64 M210 64 Q235 52 262 62"/>
-<path class="s-nota" d="M118 56 Q145 42 170 62 M210 66 Q235 64 262 70"/>
-<path class="s-pensar" d="M118 56 Q145 44 170 56 M210 56 Q235 44 262 56"/>
-</g>
-<g fill="none" stroke="#0b1420" stroke-width="6" stroke-linecap="round">
-<path class="s-espera" d="M168 212 Q190 228 212 212"/>
-<path class="s-nota" d="M174 216 L206 216"/>
-<path class="s-pensar" d="M178 218 Q190 210 202 218"/>
+<g fill="none" stroke="#8a4b39" stroke-width="3" stroke-linecap="round">
+<path class="s-espera" d="M177 193 Q190 199 203 193"/><path class="s-nota" d="M180 194 L200 194"/><path class="s-pensar" d="M182 196 Q190 190 198 196"/>
 </g>
 </svg>
 </button>
 <div id="estado" role="status"></div>
+<button class="b" id="bInstalar" hidden>Instalar ToxiNK</button>
+<p id="aviso" class="texto" hidden></p>
 <section id="resumen"></section>
 <button class="b" id="reintentar" hidden>Reintentar resumen</button>
 <section id="bloqueDictado" hidden><h2>Lo que has dictado</h2><p class="texto"><span id="dictado"></span> <span id="parcial" class="parcial"></span></p></section>
@@ -97,6 +102,24 @@ const casoVacio=()=>({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),fe
 let caso=leer('caso',null)||casoVacio();
 let anotando=false,pensando=false,rec=null,bloqueo=null;
 
+function archivar(){
+  if(!caso.texto)return true;
+  const lista=leer('lista',[]).filter(x=>x.id!==caso.id);
+  lista.unshift({id:caso.id,fecha:caso.fecha,texto:caso.texto,resumen:caso.resumen,viejo:!!caso.viejo});
+  return guardar('lista',lista);
+}
+function anadir(t){
+  if(!t)return;
+  if(!caso.texto)caso.fecha=new Date().toISOString();
+  caso.texto+=(caso.texto?' ':'')+t;
+  if(caso.resumen)caso.viejo=true;
+  guardar('caso',caso);archivar();
+}
+function cerrarDictado(){
+  anotando=false;
+  if(rec&&!rec.hecho){rec.hecho=true;if(rec.caso===caso.id)anadir(rec.pend.replace(PIDE,'').trim());rec.abort()}
+}
+
 function estado(t,error){$('estado').textContent=t;$('estado').className=error?'error':''}
 function cara(){document.body.classList.remove('espera','nota','pensar');document.body.classList.add(pensando?'pensar':anotando?'nota':'espera')}
 function tabla(r){
@@ -114,6 +137,7 @@ function pintar(parcial){
   $('bloqueDictado').hidden=!(caso.texto||parcial);
   $('resumen').textContent='';
   if(caso.resumen)$('resumen').appendChild(tabla(caso.resumen));
+  $('aviso').hidden=!(caso.resumen&&caso.viejo);$('aviso').textContent='Hay datos nuevos sin resumir. Toca la cara y di «resumen».';
   document.body.classList.toggle('compacta',!!caso.resumen);
   cara();
 }
@@ -124,11 +148,12 @@ const PIDE=/(^|[\s,.;])((haz|hazme|dame|hacer)\s+)?((el|un)\s+)?resumen[\s.!]*$/
 function escuchar(){
   if(rec||!anotando)return;
   const r=new Voz();let fin='',medio='';
-  r.lang='es-ES';r.continuous=false;r.interimResults=true;r.caso=caso.id;
+  r.lang='es-ES';r.continuous=false;r.interimResults=true;r.caso=caso.id;r.pend='';
   r.onresult=e=>{
     fin='';medio='';
     for(const x of e.results){if(x.isFinal)fin+=x[0].transcript;else medio+=x[0].transcript}
-    if(r.caso===caso.id)pintar((fin+' '+medio).trim());
+    r.pend=(fin+' '+medio).trim();
+    if(r.caso===caso.id&&!r.hecho)pintar(r.pend);
   };
   r.onerror=e=>{
     if(e.error==='no-speech'||e.error==='aborted')return;
@@ -138,10 +163,10 @@ function escuchar(){
   };
   r.onend=()=>{
     if(rec===r)rec=null;
-    if(r.caso!==caso.id){if(anotando)setTimeout(escuchar,250);return}
+    if(r.hecho||r.caso!==caso.id){if(anotando)setTimeout(escuchar,250);return}
     let t=(fin||medio).trim(),pide=false;
     if(PIDE.test(t)){pide=true;t=t.replace(PIDE,'').trim()}
-    if(t){caso.texto+=(caso.texto?' ':'')+t;caso.resumen=null;guardar('caso',caso)}
+    anadir(t);
     if(pide){parar();pintar();resumir();return}
     pintar();
     if(anotando)setTimeout(escuchar,250);
@@ -185,10 +210,8 @@ async function resumir(){
     const j=JSON.parse(partes.map(p=>p.text||'').join(''));
     if(id!==caso.id)return;
     const r={};for(const [k] of CAMPOS)r[k]=String(j[k]||'').trim()||'no consta';
-    caso.resumen=r;guardar('caso',caso);
-    const lista=leer('lista',[]).filter(x=>x.id!==id);
-    lista.unshift({id,fecha:caso.fecha,texto,resumen:r});
-    if(guardar('lista',lista))estado('Resumen guardado.');
+    caso.resumen=r;caso.viejo=false;guardar('caso',caso);
+    if(archivar())estado('Resumen guardado.');
   }catch(e){
     if(id!==caso.id)return;
     estado(e.name==='AbortError'?'Gemini tarda demasiado.':e.message,true);$('reintentar').hidden=false;
@@ -198,39 +221,76 @@ async function resumir(){
   }
 }
 
-function nuevo(){
-  anotando=false;pensando=false;if(rec){rec.abort()}
-  caso=casoVacio();guardar('caso',caso);$('reintentar').hidden=true;pintar();soltar();estado('Caso nuevo. Toca la cara.');
+function cambiarA(c){
+  cerrarDictado();pensando=false;
+  caso=c;guardar('caso',caso);$('reintentar').hidden=true;pintar();soltar();
 }
+function nuevo(){cambiarA(casoVacio());estado('Caso nuevo. Toca la cara.')}
 function seguro(boton,texto,accion){
   if(boton.dataset.seguro){delete boton.dataset.seguro;boton.textContent=texto;accion();return}
   boton.dataset.seguro='1';boton.textContent='¿Seguro?';
   setTimeout(()=>{delete boton.dataset.seguro;boton.textContent=texto},3000);
 }
+const hora=f=>new Date(f).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+const dos=n=>String(n).padStart(2,'0');
+const dia=f=>{const d=new Date(f);return d.getFullYear()+'-'+dos(d.getMonth()+1)+'-'+dos(d.getDate())};
+const fechaDia=k=>k.split('-').reverse().join('/');
 function comoTexto(x){
-  return new Date(x.fecha).toLocaleString('es-ES')+'\n'+CAMPOS.filter(([k])=>!(k==='especie'&&x.resumen[k]==='no consta')).map(([k,n])=>n+': '+x.resumen[k]).join('\n')+'\nDictado: '+x.texto;
+  let t=fechaDia(dia(x.fecha))+' '+hora(x.fecha)+'\n';
+  if(x.resumen)t+=CAMPOS.filter(([k])=>!(k==='especie'&&x.resumen[k]==='no consta')).map(([k,n])=>n+': '+x.resumen[k]).join('\n')+'\n'+(x.viejo?'(Hay datos dictados después del resumen)\n':'');
+  else t+='Sin resumen\n';
+  return t+'Dictado: '+x.texto;
 }
-function verGuardados(){
+const delDia=k=>leer('lista',[]).filter(x=>dia(x.fecha)===k).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+const textoDia=k=>'ToxiNK · '+fechaDia(k)+'\n\n'+delDia(k).map(comoTexto).join('\n\n');
+function boton(nombre,accion){const b=document.createElement('button');b.className='b';b.textContent=nombre;b.onclick=()=>accion(b);return b}
+function copiar(b,t){navigator.clipboard.writeText(t).then(()=>b.textContent='Copiado').catch(()=>b.textContent='No se pudo')}
+function descargar(k){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([textoDia(k)],{type:'text/plain;charset=utf-8'}));
+  a.download='ToxiNK_'+k+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function verGuardados(abiertos){
   const l=$('lista');l.textContent='';
-  const lista=leer('lista',[]);
-  if(!lista.length)l.textContent='Todavía no hay resúmenes guardados.';
-  for(const x of lista){
-    const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p'),ac=document.createElement('div');
-    h.textContent=new Date(x.fecha).toLocaleString('es-ES');p.className='texto';p.textContent=x.texto;ac.className='acciones';
-    const c=document.createElement('button'),b=document.createElement('button');c.className=b.className='b';c.textContent='Copiar';b.textContent='Borrar';
-    c.onclick=()=>navigator.clipboard.writeText(comoTexto(x)).then(()=>c.textContent='Copiado').catch(()=>c.textContent='No se pudo');
-    b.onclick=()=>seguro(b,'Borrar',()=>{
-      guardar('lista',leer('lista',[]).filter(y=>y.id!==x.id));
-      if(x.id===caso.id)nuevo();
-      verGuardados();
-    });
-    ac.append(c,b);a.append(h,tabla(x.resumen),p,ac);l.appendChild(a);
-  }
+  const dias=[...new Set(leer('lista',[]).map(x=>dia(x.fecha)))].sort().reverse();
+  if(!dias.length)l.textContent='Todavía no hay fichas guardadas.';
+  const hoy=dia(new Date());
+  dias.forEach((k,i)=>{
+    const d=document.createElement('details'),t=document.createElement('summary'),ac=document.createElement('div'),fichas=delDia(k);
+    d.dataset.dia=k;d.open=abiertos?abiertos.includes(k):i===0;
+    t.textContent=(k===hoy?'Hoy · ':'')+fechaDia(k)+' · '+fichas.length+(fichas.length===1?' ficha':' fichas');
+    ac.className='acciones';ac.append(boton('Copiar el día',b=>copiar(b,textoDia(k))),boton('Descargar el día',()=>descargar(k)));
+    d.append(t,ac);
+    for(const x of fichas){
+      const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p'),f=document.createElement('div');
+      h.textContent=hora(x.fecha)+(x.resumen?(x.viejo?' · resumen incompleto':''):' · sin resumen');
+      p.className='texto';p.textContent=x.texto;f.className='acciones';
+      f.append(
+        boton('Abrir',()=>{cambiarA({...x});$('pGuardados').hidden=true;estado('Ficha de las '+hora(x.fecha)+' abierta.');$('reintentar').hidden=!!x.resumen&&!x.viejo}),
+        boton('Copiar',b=>copiar(b,comoTexto(x))),
+        boton('Borrar',b=>seguro(b,'Borrar',()=>{
+          if(x.id===caso.id){caso.texto='';nuevo()}
+          guardar('lista',leer('lista',[]).filter(y=>y.id!==x.id));
+          verGuardados([...l.querySelectorAll('details[open]')].map(e=>e.dataset.dia));
+        })));
+      a.append(h);if(x.resumen)a.append(tabla(x.resumen));a.append(p,f);d.appendChild(a);
+    }
+    l.appendChild(d);
+  });
   $('pGuardados').hidden=false;
 }
 
+let oferta=null;
+const instalada=()=>matchMedia('(display-mode: standalone)').matches;
+$('bInstalar').hidden=instalada();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();oferta=e;$('bInstalar').hidden=false});
+window.addEventListener('appinstalled',()=>{oferta=null;$('bInstalar').hidden=true;estado('ToxiNK instalada. Búscala entre tus aplicaciones.')});
+$('bInstalar').onclick=async()=>{
+  if(oferta){const o=oferta;oferta=null;o.prompt();return}
+  estado('Chrome no ofrece instalarla ahora. Abre este enlace en Chrome, pulsa ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio». Si ya la instalaste, búscala en tus aplicaciones.');
+};
+
 $('cara').onclick=tocar;
-$('reintentar').onclick=resumir;
+$('reintentar').onclick=()=>{if(anotando)parar();resumir()};
 $('bNuevo').onclick=()=>seguro($('bNuevo'),'Nuevo caso',nuevo);
 $('bGuardados').onclick=()=>{if(anotando)parar();verGuardados()};
 $('bAjustes').onclick=()=>{if(anotando)parar();$('clave').value=leer('clave','');$('modelo').value=leer('modelo',MODELO);$('pAjustes').hidden=false};
@@ -240,6 +300,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(anotando){parar();estado('En pausa. Toca la cara para seguir.')}}
 });
 
+archivar();
 pintar();
 estado(caso.texto?'Tienes un caso a medias. Toca para seguir.':'Toca la cara y dicta. Di «resumen» al terminar.');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
